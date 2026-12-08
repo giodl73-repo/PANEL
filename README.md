@@ -5,7 +5,7 @@
 A Claude Code plugin that simulates expert feedback to help you strengthen your research papers before submission. This is NOT a substitute for peer review—it's a tool for quality improvement.
 
 **Review roles:** This repo uses
-[ROLES](https://github.com/giodl73-repo/ROLES), the `.roles` convention for
+[ROLES](https://github.com/giodl73-repo/CHARTER/tree/main/projects/roles), the `.roles` convention for
 repository-local review panels.
 
 > **What This Is**: AI-generated feedback based on domain expert personas to help identify weaknesses and improve your work.
@@ -56,16 +56,7 @@ Re-entrancy: `panel:go` reads `_panel.yaml` to determine current stage, picks up
 
 ## Research Papers
 
-6 papers documenting the methodology:
-
-| # | Paper | Title | Venue |
-|---|-------|-------|-------|
-| 1 | [panel-review-methodology](research/panel-review-methodology/) | AI-Simulated Expert Review: A Methodology for Pre-Submission Paper Assessment | CHI / CSCW |
-| 2 | [panel-reviewer-calibration](research/panel-reviewer-calibration/) | Calibrating AI Reviewer Personas: Domain Expertise Simulation Without Fine-Tuning | EMNLP / ACL |
-| 3 | [panel-revision-dynamics](research/panel-revision-dynamics/) | Multi-Round Revision Dynamics: Measuring Paper Quality Improvement Through Iterative AI Review | NeurIPS D&B |
-| 4 | [panel-portfolio-assessment](research/panel-portfolio-assessment/) | Cross-Portfolio Expert Panels: Holistic Assessment of Multi-Paper Research Programs | JCDL / Scientometrics |
-| 5 | [panel-synthesis-methods](research/panel-synthesis-methods/) | From Reviews to Revisions: Automated Synthesis and Priority Classification of Expert Feedback | AAAI / IJCAI |
-| 6 | [panel-reviewer-profiles](research/panel-reviewer-profiles/) | Token-Efficient Persona Simulation: Persistent Profiles for AI-Simulated Expert Reviews | EMNLP Demo / ACL Systems |
+Browse the [research inventory](research/RESEARCH.md) for the ten papers, publication directories, and available PDFs.
 
 ## How to Use This Plugin
 
