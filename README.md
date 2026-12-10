@@ -1,29 +1,37 @@
-# Panel
+# SCHOLAR
 
-**AI-Powered Research Quality Improvement**
+A research paper usually changes most after someone questions the evidence.
+SCHOLAR helps turn that review into work you can track, from an early Markdown
+note through a formal manuscript, revision rounds, and a submission handoff.
 
-A Claude Code plugin that simulates expert feedback to help you strengthen your research papers before submission. This is NOT a substitute for peer review—it's a tool for quality improvement.
+The Claude Code plugin is registered as `panel`, so its skills still use
+the `panel:` prefix. It produces AI-simulated feedback. Named personas represent
+review lenses, and their generated comments serve as advisory input for the
+author. Peer review and submission decisions belong to the actual venue.
 
-**Review roles:** This repo uses
-[ROLES](https://github.com/giodl73-repo/CHARTER/tree/main/projects/roles), the `.roles` convention for
-repository-local review panels.
+## Follow one finding into a revision
 
-> **What This Is**: AI-generated feedback based on domain expert personas to help identify weaknesses and improve your work.
->
-> **What This Is NOT**: Real peer review, real reviewer opinions, or a replacement for actual conference submission.
+The repository includes a [synthetic review synthesis](context/probe/tests/fixtures/mock-convene/panel-alpha/reviews/SYNTHESIS.md)
+for a sample manuscript, and a separate [revision-plan fixture](tests/fixtures/mock-monorepo/cookie-science/panel-chip-distribution/REVISION-PLAN.md)
+that shows what a finding looks like once it becomes an author task.
 
-## Quick Start
+| From the synthetic synthesis | What the author can do with it |
+| --- | --- |
+| Held-out test sets were missing from the evaluation. | Record the change and show which experiment now uses a held-out set. |
+| A baseline comparison is still open. | Keep the finding visible so it can be checked in the next round. |
+| The ablation mixes caching with profile quality. | Design a comparison that can distinguish the two effects. |
 
-```bash
-# Initialize in your research project
-panel:setup
+## Start with the kind of paper you have
 
-# Run the review lifecycle
-panel:go --paper my-paper
+With the plugin installed in Claude Code, use [`panel:setup`](.claude/skills/setup/SKILL.md)
+to initialize a research project. Use [`panel:paper`](.claude/skills/paper/SKILL.md)
+for a Markdown research note or
+[`panel:publication`](.claude/skills/publication/SKILL.md) for a LaTeX manuscript.
+The publication skill covers authoring, review, building a PDF, and the
+submission handoff. The [research inventory](research/RESEARCH.md) lists the
+papers that accompany the project.
 
-# Check status
-panel:status
-```
+[Review roles](https://github.com/giodl73-repo/CHARTER/tree/main/projects/roles)
 
 ## Commands
 
@@ -77,7 +85,7 @@ Treat suggestions like insights from a smart colleague, not mandates from review
 
 ### Portfolio reuse contract
 
-PANEL's bounded reusable contract is the versioned Claude Code plugin declared
+SCHOLAR's bounded reusable contract is the versioned Claude Code plugin declared
 by `.claude-plugin/plugin.json`, its documented `panel:*` skills, and the
 committed `_panel.yaml` lifecycle state those skills maintain. Adopters must
 record the PANEL repository, plugin version, and immutable revision; the runtime
